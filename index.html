@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flinz (@flinz.la.lean) — Beat, Studio &amp; Contatti</title>
+  <meta name="description" content="Beat su misura, produzioni, mix, master e sessioni rec in studio con Flinz (@flinz.la.lean).">
+  <meta name="theme-color" content="#05070a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070a;
+      --surface: rgba(12, 16, 24, 0.78);
+      --surface-hover: rgba(20, 27, 40, 0.92);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(147, 197, 253, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #bfdbfe;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --emerald-glow: rgba(16, 185, 129, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 18px 40px;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 12%, var(--emerald-glow) 0%, transparent 45%),
+        radial-gradient(circle at 86% 24%, var(--accent-glow) 0%, transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(30, 58, 138, 0.18) 0%, transparent 50%);
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 36px; }
+      h1 em { font-size: 40px; }
+      .btn { padding: 16px 16px; }
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 4px 4px;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    header {
+      text-align: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-weight: 900;
+      font-size: 42px;
+      line-height: 0.98;
+      letter-spacing: -1.4px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    h1 em {
+      display: block;
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 1.02;
+      letter-spacing: -0.5px;
+      text-transform: none;
+      color: var(--accent);
+      text-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+      margin-top: 2px;
+    }
+
+    .bio {
+      margin-top: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(10px);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      outline: none;
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(59, 130, 246, 0.14);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.38) 0%, rgba(12, 16, 24, 0.88) 100%);
+      border-color: rgba(147, 197, 253, 0.38);
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+
+    .btn-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .arrow {
+      font-size: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+
+    .btn:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    footer span {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--accent);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(3, 5, 8, 0.80);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      background: #0b0f17;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field select option {
+      background: #0b0f17;
+      color: #ffffff;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+
+    .action-btn.primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .action-btn.whatsapp {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      text-decoration: none;
+      color: #f8fafc;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-val {
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--accent);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .toast {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #a7f3d0;
+      text-align: center;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">@flinz.la.lean</div>
+      <h1>Flinz <em>Produzioni &amp; Studio</em></h1>
+      <p class="bio">Beat su misura, mix, master e sessioni in studio. Scegli da dove iniziare.</p>
+    </header>
+
+    <nav class="links" aria-label="Link principali">
+      <a class="btn btn-primary" href="https://www.beatstars.com/flinzz" target="_blank" rel="noopener noreferrer">
+        <span class="btn-left">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </span>
+          <span class="btn-text">
+            <span class="btn-title">Acquista Beat</span>
+            <span class="btn-sub">Catalogo completo e licenze su BeatStars</span>
+          </span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
+
+      <button class="btn" type="button" id="open-quote">
+        <span class="btn-left">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <span class="btn-text">
+            <span class="btn-title">Richiedi Servizio / Preventivo</span>
+            <span class="btn-sub">Beat su misura, reprod, mix, master o rec in studio</span>
+          </span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <button class="btn" type="button" id="open-contact">
+        <span class="btn-left">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="btn-text">
+            <span class="btn-title">Contatti / Collaborazione</span>
+            <span class="btn-sub">WhatsApp, telefono diretto, email o Instagram DM</span>
+          </span>
+        </span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </nav>
+
+    <footer>
+      Flinz Studio &middot; <span>lavoriamo al tuo suono</span>
+    </footer>
+  </main>
+
+  <!-- Modal 1: Richiedi Servizio / Preventivo -->
+  <div class="modal-backdrop" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="quote-title">Richiedi Servizio / Preventivo</div>
+        <button class="close-btn" type="button" data-close="quote-modal" aria-label="Chiudi">&times;</button>
+      </div>
+      <div class="field">
+        <label for="q-name">Il tuo nome / Nome artista</label>
+        <input id="q-name" type="text" placeholder="Es. Marco / @nomeartista">
+      </div>
+      <div class="field">
+        <label for="q-service">Servizio richiesto</label>
+        <select id="q-service">
+          <option value="Beat da 0 su misura (35€)">Beat da 0 su misura (35€)</option>
+          <option value="Reprod di type beat (10€)">Reprod di type beat (10€)</option>
+          <option value="Modifiche (max 3/3 - 10€)">Modifiche (max 3/3 - 10€)</option>
+          <option value="Mix (30€)">Mix (30€)</option>
+          <option value="Master (20€)">Master (20€)</option>
+          <option value="Sessione rec in studio (5€/ora)">Sessione rec in studio (5€/ora)</option>
+          <option value="Pacchetto / Preventivo personalizzato">Pacchetto / Preventivo personalizzato</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="q-notes">Idea, reference o dettagli (opzionale)</label>
+        <textarea id="q-notes" placeholder="Es. vibe dark trap, link a una reference, numero di tracce o giorni disponibili..."></textarea>
+      </div>
+      <div class="actions">
+        <button class="action-btn whatsapp" type="button" id="send-wa">Invia richiesta su WhatsApp</button>
+        <button class="action-btn primary" type="button" id="send-mail">Invia richiesta via Email</button>
+        <button class="action-btn" type="button" id="send-ig">Copia messaggio e apri Instagram DM</button>
+      </div>
+      <div class="toast" id="quote-toast"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Contatti / Collaborazione -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="contact-title">Contatti / Collaborazione</div>
+        <button class="close-btn" type="button" data-close="contact-modal" aria-label="Chiudi">&times;</button>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-val">+39 324 845 0710</div>
+          </div>
+          <a class="mini-btn" href="https://wa.me/393248450710" target="_blank" rel="noopener noreferrer">Scrivi</a>
+        </div>
+
+        <div class="contact-item">
+          <div>
+            <div class="contact-label">Telefono diretto</div>
+            <div class="contact-val">324 845 0710</div>
+          </div>
+          <a class="mini-btn" href="tel:+393248450710">Chiama</a>
+        </div>
+
+        <div class="contact-item">
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">xxxxflnz05@gmail.com</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-btn" type="button" id="copy-email">Copia</button>
+            <a class="mini-btn" href="mailto:xxxxflnz05@gmail.com">Invia</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div>
+            <div class="contact-label">Instagram DM</div>
+            <div class="contact-val">@flinz.la.lean</div>
+          </div>
+          <a class="mini-btn" href="https://www.instagram.com/flinz.la.lean/" target="_blank" rel="noopener noreferrer">Apri IG</a>
+        </div>
+      </div>
+      <div class="toast" id="contact-toast"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    document.getElementById('open-quote').addEventListener('click', function () {
+      openModal('quote-modal');
+    });
+    document.getElementById('open-contact').addEventListener('click', function () {
+      openModal('contact-modal');
+    });
+
+    document.querySelectorAll('[data-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        closeModal(btn.getAttribute('data-close'));
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(function (bg) {
+      bg.addEventListener('click', function (e) {
+        if (e.target === bg) closeModal(bg.id);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal('quote-modal');
+        closeModal('contact-modal');
+      }
+    });
+
+    function buildMessage() {
+      var name = document.getElementById('q-name').value.trim() || 'Artista';
+      var service = document.getElementById('q-service').value;
+      var notes = document.getElementById('q-notes').value.trim();
+      var msg = 'Ciao Flinz! Sono ' + name + '.\nServizio richiesto: ' + service + '.';
+      if (notes) msg += '\nDettagli: ' + notes;
+      return msg;
+    }
+
+    document.getElementById('send-wa').addEventListener('click', function () {
+      var url = 'https://wa.me/393248450710?text=' + encodeURIComponent(buildMessage());
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('send-mail').addEventListener('click', function () {
+      var service = document.getElementById('q-service').value;
+      var subject = 'Richiesta servizio: ' + service;
+      window.location.href = 'mailto:xxxxflnz05@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildMessage());
+    });
+
+    document.getElementById('send-ig').addEventListener('click', function () {
+      var msg = buildMessage();
+      var toast = document.getElementById('quote-toast');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () {
+          toast.textContent = 'Messaggio copiato! Incollalo in DM su Instagram.';
+        }).catch(function () {
+          toast.textContent = 'Apro il profilo Instagram per scrivere in DM.';
+        });
+      }
+      window.open('https://www.instagram.com/flinz.la.lean/', '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copy-email').addEventListener('click', function () {
+      var toast = document.getElementById('contact-toast');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('xxxxflnz05@gmail.com').then(function () {
+          toast.textContent = 'Email copiata negli appunti!';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -6,9 +6,6 @@
   <title>Flinz (@flinz.la.lean) — Beat, Studio &amp; Contatti</title>
   <meta name="description" content="Beat su misura, produzioni, mix, master e sessioni rec in studio con Flinz (@flinz.la.lean).">
   <meta name="theme-color" content="#05070a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #05070a;
@@ -704,9 +701,9 @@
       padding-bottom: 22px !important;
     }
 
-    /* Original clean fonts & typography */
+    /* Original clean fonts & typography (self-contained, zero external font requests) */
     h1 {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       font-weight: 900;
       font-size: 42px;
       line-height: 0.98;
@@ -715,15 +712,15 @@
       color: #ffffff;
     }
     h1 em {
-      font-family: 'Instrument Serif', serif;
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
       font-weight: 400;
-      font-size: 48px;
-      line-height: 1.02;
-      letter-spacing: -0.5px;
+      font-size: 37px;
+      line-height: 1.06;
+      letter-spacing: -0.6px;
       color: #bfdbfe;
       text-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     /* Dark Purple 3D Relief Buttons */
@@ -782,6 +779,74 @@
       border-top-color: rgba(233, 213, 255, 0.16) !important;
       color: #cbd5e1 !important;
     }
+    .legal-row {
+      margin-top: 8px;
+    }
+    .legal-link {
+      background: none;
+      border: none;
+      padding: 2px 6px;
+      color: #a5b4fc;
+      font-family: inherit;
+      font-size: 11.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+    .legal-link:hover {
+      opacity: 1;
+      color: #e9d5ff;
+    }
+    .promo-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      background: rgba(126, 34, 206, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .promo-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .promo-social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .promo-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .legal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .legal-body h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin-bottom: 2px;
+    }
+    .legal-body a {
+      color: #c4b5fd;
+    }
 
     .modal-backdrop, .modal, #quote-modal, #contact-modal {
       z-index: 50 !important;
@@ -808,7 +873,7 @@
         font-size: 36px;
       }
       h1 em {
-        font-size: 40px;
+        font-size: 32px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -910,7 +975,10 @@
     </nav>
 
     <footer>
-      Flinz Studio &middot; <span>lavoriamo al tuo suono</span>
+      <div>Flinz Studio &middot; <span>lavoriamo al tuo suono</span></div>
+      <div class="legal-row">
+        <button class="legal-link" type="button" id="open-privacy">Privacy &amp; Cookie Policy</button>
+      </div>
     </footer>
   </main>
 
@@ -997,6 +1065,65 @@
     </div>
   </div>
 
+  <!-- Modal 3: Popup Promozionale dopo 3s -->
+  <div class="modal-backdrop" id="promo-modal" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="promo-title">Beat su Licenza &amp; Servizi</div>
+        <button class="close-btn" type="button" data-close="promo-modal" aria-label="Chiudi">&times;</button>
+      </div>
+      <span class="promo-badge">Omaggio per Artisti</span>
+      <p class="promo-desc">
+        Cerchi beat su licenza, produzioni su misura, mix, master o sessioni in studio?
+        Seguimi su <strong>YouTube</strong> o <strong>BeatStars</strong> e sblocca subito un <strong>beat di prova casuale</strong> direttamente dal mio store BeatStars.
+      </p>
+      <div class="promo-social-row">
+        <a class="action-btn" href="https://www.youtube.com/channel/UChoTM2HtYhXi0A5L8yscg2g?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Segui su YouTube</a>
+        <a class="action-btn" href="https://www.beatstars.com/flinzz" target="_blank" rel="noopener noreferrer">Segui su BeatStars</a>
+      </div>
+      <div class="actions">
+        <button class="action-btn primary" type="button" id="pick-demo-beat">Prendi un Beat di Prova Casuale &rarr;</button>
+        <button class="action-btn" type="button" data-close="promo-modal">Continua sul sito</button>
+      </div>
+      <p class="promo-note">Beat di prova ad uso dimostrativo / non profit. Per pubblicazioni commerciali acquista una licenza su BeatStars.</p>
+      <div class="toast" id="promo-toast"></div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Privacy & Cookie Policy -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="privacy-title">Privacy &amp; Cookie Policy</div>
+        <button class="close-btn" type="button" data-close="privacy-modal" aria-label="Chiudi">&times;</button>
+      </div>
+      <div class="legal-body">
+        <div>
+          <h3>1. Titolare del trattamento</h3>
+          <p><strong>Alin Florian Nazarov</strong> &mdash; Catignano (PE), Italia.<br>
+          Email: <a href="mailto:xxxxflnz05@gmail.com">xxxxflnz05@gmail.com</a> &middot; Tel: +39 324 845 0710.</p>
+        </div>
+        <div>
+          <h3>2. Dati trattati e finalit&agrave;</h3>
+          <p>Questo sito statico &egrave; ospitato su <strong>GitHub Pages</strong> (GitHub Inc.), i cui server possono registrare temporaneamente dati tecnici di connessione (es. indirizzo IP nei log HTTP) per erogazione e sicurezza del servizio (art. 6.1.f GDPR).</p>
+          <p style="margin-top:6px;">I dati eventualmente inseriti nel modulo &ldquo;Richiedi Servizio / Preventivo&rdquo; non vengono salvati su alcun database o server del sito, ma servono esclusivamente a preparare il messaggio che scegli di inviare tramite WhatsApp, Email o Instagram DM per ricevere risposta o preventivo (art. 6.1.b GDPR).</p>
+        </div>
+        <div>
+          <h3>3. Cookie e tracciamento</h3>
+          <p>Questo sito <strong>non utilizza cookie di profilazione, analisi statistica o marketing</strong>, non usa memorizzazione locale sul browser (n&eacute; <code>localStorage</code> n&eacute; <code>sessionStorage</code>) e non carica font o script remoti di terze parti. Non &egrave; pertanto richiesto alcun banner di consenso cookie.</p>
+        </div>
+        <div>
+          <h3>4. Link verso servizi esterni</h3>
+          <p>I collegamenti verso <strong>BeatStars</strong>, <strong>YouTube</strong>, <strong>WhatsApp</strong> e <strong>Instagram</strong> rimandano a piattaforme di terze parti esterne a questo sito, regolate dalle rispettive informative privacy.</p>
+        </div>
+        <div>
+          <h3>5. Conservazione e diritti GDPR</h3>
+          <p>Eventuali richieste inviate via email o chat vengono conservate solo per il tempo necessario a evadere la richiesta o adempiere agli obblighi di legge. Puoi esercitare i diritti previsti dagli artt. 15&ndash;22 GDPR (accesso, rettifica, cancellazione, opposizione) scrivendo a <a href="mailto:xxxxflnz05@gmail.com">xxxxflnz05@gmail.com</a>, oltre al diritto di reclamo al Garante per la protezione dei dati personali.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     function openModal(id) {
       document.getElementById(id).classList.add('open');
@@ -1010,6 +1137,9 @@
     });
     document.getElementById('open-contact').addEventListener('click', function () {
       openModal('contact-modal');
+    });
+    document.getElementById('open-privacy').addEventListener('click', function () {
+      openModal('privacy-modal');
     });
 
     document.querySelectorAll('[data-close]').forEach(function (btn) {
@@ -1028,8 +1158,35 @@
       if (e.key === 'Escape') {
         closeModal('quote-modal');
         closeModal('contact-modal');
+        closeModal('promo-modal');
+        closeModal('privacy-modal');
       }
     });
+
+    // Random BeatStars trial beat picker & 3s promo popup
+    var demoBeats = [
+      'https://bsta.rs/f4k3P',
+      'https://bsta.rs/WAp9z',
+      'https://bsta.rs/kofIX',
+      'https://bsta.rs/ozN0D'
+    ];
+    var lastDemoIdx = -1;
+    document.getElementById('pick-demo-beat').addEventListener('click', function () {
+      var idx;
+      do {
+        idx = Math.floor(Math.random() * demoBeats.length);
+      } while (demoBeats.length > 1 && idx === lastDemoIdx);
+      lastDemoIdx = idx;
+      var url = demoBeats[idx];
+      var toast = document.getElementById('promo-toast');
+      if (toast) toast.textContent = 'Beat estratto! Apro ' + url + ' su BeatStars...';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    setTimeout(function () {
+      var anyOpen = document.querySelector('.modal-backdrop.open');
+      if (!anyOpen) openModal('promo-modal');
+    }, 3000);
 
     function buildMessage() {
       var name = document.getElementById('q-name').value.trim() || 'Artista';

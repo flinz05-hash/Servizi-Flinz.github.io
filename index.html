@@ -257,48 +257,117 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .service-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .service-label-row label {
+      margin-bottom: 0;
+    }
+    .service-active-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(126, 34, 206, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      border-radius: 999px;
+      padding: 2px 9px;
+      max-width: 62%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .service-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 13px;
+      background: rgba(7, 5, 13, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.22);
     }
     .service-opt {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      padding: 9px 10px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       color: #e2e8f0;
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.12s ease, background 0.12s ease;
+      transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
     }
-    .service-opt.full {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      align-items: center;
-      justify-content: space-between;
+    .service-opt:active {
+      transform: translateY(1px);
     }
     .service-opt.selected {
-      background: rgba(126, 34, 206, 0.34);
-      border-color: #a855f7;
-      box-shadow: inset 0 0 0 1px rgba(216, 180, 254, 0.35);
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.48), rgba(76, 29, 149, 0.58));
+      border-color: #c084fc;
+      box-shadow: 0 3px 0 #3b0764, inset 0 1px 0 rgba(233, 213, 255, 0.30);
       color: #ffffff;
+    }
+    .service-opt-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .service-opt-radio {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      background: rgba(15, 10, 25, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: transparent;
+      line-height: 1;
+    }
+    .service-opt.selected .service-opt-radio {
+      background: #a855f7;
+      border-color: #f3e8ff;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.65);
     }
     .service-opt-name {
       font-size: 13.5px;
       font-weight: 700;
       line-height: 1.25;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
+    }
+    .service-opt.selected .service-opt-name {
       color: #ffffff;
+      font-weight: 800;
     }
     .service-opt-price {
-      font-size: 12.5px;
+      flex: 0 0 auto;
+      font-size: 12px;
       font-weight: 800;
       color: #e9d5ff;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(216, 180, 254, 0.22);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+    .service-opt.selected .service-opt-price {
+      background: rgba(168, 85, 247, 0.45);
+      border-color: rgba(243, 232, 255, 0.55);
+      color: #ffffff;
     }
 
     .modal {
@@ -1172,35 +1241,59 @@
         <input id="q-name" type="text" placeholder="Es. Marco / @nomeartista">
       </div>
       <div class="field">
-        <label>Servizio richiesto</label>
+        <div class="service-label-row">
+          <label>Servizio richiesto</label>
+          <span class="service-active-tag" id="q-service-badge">Beat da 0 su misura (35€)</span>
+        </div>
         <input type="hidden" id="q-service" value="Beat da 0 su misura (35€)">
         <div class="service-grid" id="service-grid" role="radiogroup" aria-label="Servizio richiesto">
-          <button type="button" class="service-opt selected" data-service="Beat da 0 su misura (35€)">
-            <span class="service-opt-name">Beat da 0 su misura</span>
+          <button type="button" class="service-opt selected" role="radio" aria-checked="true" data-service="Beat da 0 su misura (35€)">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Beat da 0 su misura</span>
+            </span>
             <span class="service-opt-price">35€</span>
           </button>
-          <button type="button" class="service-opt" data-service="Reprod di type beat (10€)">
-            <span class="service-opt-name">Reprod type beat</span>
+          <button type="button" class="service-opt" role="radio" aria-checked="false" data-service="Reprod di type beat (10€)">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Reprod type beat</span>
+            </span>
             <span class="service-opt-price">10€</span>
           </button>
-          <button type="button" class="service-opt" data-service="Modifiche (max 3/3 - 10€)">
-            <span class="service-opt-name">Modifiche (max 3/3)</span>
+          <button type="button" class="service-opt" role="radio" aria-checked="false" data-service="Modifiche (max 3/3 - 10€)">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Modifiche (max 3/3)</span>
+            </span>
             <span class="service-opt-price">10€</span>
           </button>
-          <button type="button" class="service-opt" data-service="Mix (30€)">
-            <span class="service-opt-name">Mix</span>
+          <button type="button" class="service-opt" role="radio" aria-checked="false" data-service="Mix (30€)">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Mix</span>
+            </span>
             <span class="service-opt-price">30€</span>
           </button>
-          <button type="button" class="service-opt" data-service="Master (20€)">
-            <span class="service-opt-name">Master</span>
+          <button type="button" class="service-opt" role="radio" aria-checked="false" data-service="Master (20€)">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Master</span>
+            </span>
             <span class="service-opt-price">20€</span>
           </button>
-          <button type="button" class="service-opt" data-service="Sessione rec in studio (5€/ora)">
-            <span class="service-opt-name">Rec in studio</span>
+          <button type="button" class="service-opt" role="radio" aria-checked="false" data-service="Sessione rec in studio (5€/ora)">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Rec in studio</span>
+            </span>
             <span class="service-opt-price">5€/ora</span>
           </button>
-          <button type="button" class="service-opt full" data-service="Pacchetto / Preventivo personalizzato">
-            <span class="service-opt-name">Pacchetto / Preventivo personalizzato</span>
+          <button type="button" class="service-opt" role="radio" aria-checked="false" data-service="Pacchetto / Preventivo personalizzato">
+            <span class="service-opt-main">
+              <span class="service-opt-radio" aria-hidden="true">&#10003;</span>
+              <span class="service-opt-name">Pacchetto / Personalizzato</span>
+            </span>
             <span class="service-opt-price">Su richiesta</span>
           </button>
         </div>
@@ -1362,9 +1455,16 @@
 
     document.querySelectorAll('.service-opt').forEach(function (opt) {
       opt.addEventListener('click', function () {
-        document.querySelectorAll('.service-opt').forEach(function (b) { b.classList.remove('selected'); });
+        document.querySelectorAll('.service-opt').forEach(function (b) {
+          b.classList.remove('selected');
+          b.setAttribute('aria-checked', 'false');
+        });
         opt.classList.add('selected');
-        document.getElementById('q-service').value = opt.getAttribute('data-service');
+        opt.setAttribute('aria-checked', 'true');
+        var val = opt.getAttribute('data-service');
+        document.getElementById('q-service').value = val;
+        var badge = document.getElementById('q-service-badge');
+        if (badge) badge.textContent = val;
       });
     });
 
